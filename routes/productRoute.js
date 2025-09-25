@@ -6,13 +6,14 @@ import {
   updateProduct,
   deleteProduct
 } from '../controller/productController.js'
+import authenticateToken from '../middlewares/auth.js'
 
 const router = express.Router()
 
-router.post('/', createProduct)
-router.get('/', getProducts)
-router.get('/:id', getProductById)
-router.put('/:id', updateProduct)
-router.delete('/:id', deleteProduct)
+router.post('/', authenticateToken, createProduct)
+router.get('/', authenticateToken, getProducts)
+router.get('/:id', authenticateToken, getProductById)
+router.put('/:id', authenticateToken, updateProduct)
+router.delete('/:id', authenticateToken, deleteProduct)
 
 export default router

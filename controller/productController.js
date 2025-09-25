@@ -1,4 +1,4 @@
-import { prisma } from '../libs/prisma.js'
+import prisma from '../libs/prisma.js'
 
 // CREATE
 export const createProduct = async (req, res) => {
